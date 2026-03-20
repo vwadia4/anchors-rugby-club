@@ -1,0 +1,22 @@
+{
+  "name": "anchors-rugby-club",
+  "version": "1.0.0",
+  "description": "Anchors Rugby Club – Player Registration System",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.9",
+    "exceljs": "^4.4.0",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "mongoose": "^8.0.0",
+    "multer": "^1.4.5-lts.1",
+    "morgan": "^1.10.0"
+  }
+}

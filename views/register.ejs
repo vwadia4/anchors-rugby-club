@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Player Registration - Anchors Rugby Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0b1e3d;--navy2:#132845;--navy3:#1e3a5f;--gold:#d4a017;--gold2:#f0c040;--red:#c0392b;--green:#166b3a;--white:#fff;--off:#f7f5f0;--g1:#f0eee8;--g2:#ddd9d0;--g3:#b0a898;--g4:#706860;--sh:0 4px 20px rgba(11,30,61,.1);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Barlow',sans-serif;background:var(--off);color:var(--navy);min-height:100vh;}
+header{background:var(--navy);border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:200;box-shadow:0 4px 20px rgba(0,0,0,.4);}
+.hi{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 26px;}
+.lb{display:flex;align-items:center;gap:13px;}
+.lb img{width:52px;height:52px;object-fit:contain;border-radius:50%;border:2.5px solid var(--gold);}
+.cn h1{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.08em;color:var(--gold2);line-height:1;}
+.cn p{font-size:.7rem;color:#8fa0bc;text-transform:uppercase;letter-spacing:.12em;margin-top:3px;}
+.nb{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:.82rem;font-weight:700;cursor:pointer;border:1.5px solid var(--gold);text-decoration:none;font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;transition:all .2s;background:transparent;color:var(--gold);}
+.nb:hover{background:var(--gold);color:var(--navy);}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 45%,#0f2d52 100%);padding:38px 26px 32px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(212,160,23,.03) 40px,rgba(212,160,23,.03) 41px);}
+.hero-badge{display:inline-block;background:rgba(212,160,23,.15);border:1px solid rgba(212,160,23,.3);color:var(--gold2);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:10px;position:relative;}
+.hero h2{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.1em;color:var(--gold2);position:relative;}
+.hero p{color:#9fb3cc;font-size:.92rem;margin-top:7px;position:relative;}
+.fw{max-width:880px;margin:26px auto 80px;padding:0 16px;}
+.sc{background:var(--white);border-radius:12px;box-shadow:var(--sh);margin-bottom:18px;overflow:hidden;}
+.sh{background:var(--navy);padding:11px 20px;display:flex;align-items:center;gap:9px;}
+.sh h3{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;color:var(--gold2);text-transform:uppercase;letter-spacing:.06em;}
+.sb{padding:20px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.s2{grid-column:1/-1;}
+.fld{display:flex;flex-direction:column;gap:4px;}
+.fld label{font-size:.73rem;font-weight:700;color:var(--navy3);text-transform:uppercase;letter-spacing:.06em;}
+.req{color:var(--red);margin-left:2px;}
+.fld input,.fld select,.fld textarea{padding:10px 12px;border:1.5px solid var(--g2);border-radius:8px;font-size:.91rem;color:var(--navy);background:var(--g1);font-family:'Barlow',sans-serif;transition:border-color .2s,background .2s;width:100%;}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--gold);background:var(--white);box-shadow:0 0 0 3px rgba(212,160,23,.12);}
+.fld input.err{border-color:var(--red);}
+.fld textarea{resize:vertical;line-height:1.55;}
+.charcount{text-align:right;font-size:.72rem;color:var(--g3);margin-top:4px;}
+.em{font-size:.72rem;color:var(--red);display:none;margin-top:1px;}
+.em.show{display:block;}
+.prow{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;}
+.pbox{width:125px;height:150px;border-radius:10px;overflow:hidden;border:2px dashed var(--g2);background:var(--g1);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:border-color .2s;}
+.pbox:hover{border-color:var(--gold);}
+.pbox img{width:100%;height:100%;object-fit:cover;display:none;}
+.pph{text-align:center;color:var(--g3);pointer-events:none;}
+.pph span{font-size:2.4rem;display:block;margin-bottom:5px;}
+.pph p{font-size:.73rem;}
+.pacts{flex:1;min-width:190px;}
+.pacts p{font-size:.8rem;color:var(--g4);margin-bottom:12px;line-height:1.5;}
+.pbrow{display:flex;flex-direction:column;gap:7px;}
+.pb{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:7px;font-size:.8rem;font-weight:700;cursor:pointer;border:none;font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;transition:all .2s;width:fit-content;}
+.pb-up{background:var(--navy);color:var(--white);}
+.pb-up:hover{background:var(--navy3);}
+.pb-cam{background:var(--gold);color:var(--navy);}
+.pb-cam:hover{background:var(--gold2);}
+.pb-rm{background:#fee2e2;color:var(--red);font-size:.76rem;padding:5px 11px;display:none;}
+#photoFile{display:none;}
+.sa{text-align:center;padding:24px;background:var(--white);border-radius:12px;box-shadow:var(--sh);margin-bottom:18px;}
+.sa p{font-size:.78rem;color:var(--g3);margin-top:11px;}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:9px;font-size:.87rem;font-weight:700;cursor:pointer;border:none;font-family:'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;transition:all .2s;}
+.bg{background:var(--gold);color:var(--navy);}
+.bg:hover{background:var(--gold2);transform:translateY(-1px);box-shadow:0 4px 14px rgba(212,160,23,.35);}
+.bgh{background:transparent;color:var(--navy);border:1.5px solid var(--g2);}
+.bgh:hover{background:var(--g1);}
+.bgr{background:var(--green);color:var(--white);}
+.bgr:hover{opacity:.88;}
+.blg{padding:13px 30px;font-size:.98rem;}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;}
+.alert{padding:13px 17px;border-radius:9px;margin-bottom:18px;font-size:.88rem;font-weight:600;display:none;align-items:center;gap:9px;}
+.alert.show{display:flex;}
+.aok{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7;}
+.aer{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:500;align-items:center;justify-content:center;padding:16px;}
+.ov.open{display:flex;}
+.modal{background:var(--white);border-radius:16px;overflow:hidden;max-height:92vh;overflow-y:auto;}
+.mh{background:var(--navy);padding:15px 21px;display:flex;align-items:center;justify-content:space-between;}
+.mh h3{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;color:var(--gold2);letter-spacing:.06em;text-transform:uppercase;}
+.mc{background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer;line-height:1;}
+.mb{padding:22px;}
+.pm{width:720px;max-width:100%;}
+.ppt{display:flex;gap:16px;align-items:center;padding-bottom:16px;border-bottom:2px solid var(--g1);margin-bottom:16px;}
+.pph2{width:84px;height:98px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);}
+.pph3{width:84px;height:98px;border-radius:8px;background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:2.3rem;color:var(--g2);border:2px dashed var(--g2);}
+.pnm h2{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:.05em;color:var(--navy);}
+.pnm p{color:var(--gold);font-weight:700;font-size:.86rem;}
+.psec{font-family:'Barlow Condensed',sans-serif;font-size:.76rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.08em;margin:16px 0 7px;padding-bottom:4px;border-bottom:2px solid var(--gold);}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.pfi{background:var(--g1);border-radius:6px;padding:8px 11px;}
+.pfl{font-size:.68rem;font-weight:700;color:var(--g3);text-transform:uppercase;letter-spacing:.06em;}
+.pfv{font-size:.86rem;color:var(--navy);font-weight:600;margin-top:2px;}
+.pcomment{background:var(--g1);border-radius:6px;padding:10px 13px;font-size:.88rem;color:var(--navy);line-height:1.6;white-space:pre-wrap;}
+.prev-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:20px;padding-top:14px;border-top:1px solid var(--g1);}
+.cmod{width:410px;max-width:100%;}
+#camVideo{width:100%;border-radius:10px;background:#000;}
+.cact{display:flex;gap:10px;justify-content:center;margin-top:13px;}
+.toast{position:fixed;bottom:22px;right:22px;z-index:9999;padding:11px 18px;border-radius:9px;font-size:.86rem;font-weight:700;display:none;align-items:center;gap:9px;box-shadow:0 4px 18px rgba(0,0,0,.22);font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;}
+.toast.show{display:flex;animation:tin .3s ease;}
+.tok{background:var(--green);color:var(--white);}
+.ter{background:var(--red);color:var(--white);}
+@keyframes tin{from{transform:translateX(80px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:680px){.g2,.g3{grid-template-columns:1fr;}.pgrid{grid-template-columns:1fr;}.hi{padding:9px 14px;}.hero h2{font-size:1.8rem;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hi">
+    <div class="lb">
+      <img src="/logo.jpg" alt="Anchors Rugby Club"/>
+      <div class="cn"><h1>Anchors Rugby Club</h1><p>Player Registration Portal</p></div>
+    </div>
+    <a href="/login" class="nb">&#9881; Admin Login</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">Season Registration Open</div>
+  <h2>&#127951; Player Registration</h2>
+  <p>Complete all sections below to register as an Anchors Rugby Club player</p>
+</div>
+
+<div class="fw">
+  <div id="alertBox" class="alert"></div>
+
+  <!-- PHOTO -->
+  <div class="sc">
+    <div class="sh"><span>&#128248;</span><h3>Passport Photo</h3></div>
+    <div class="sb">
+      <div class="prow">
+        <div class="pbox" id="pbox" onclick="document.getElementById('photoFile').click()">
+          <div class="pph" id="pph"><span>&#128100;</span><p>Click to add</p></div>
+          <img id="photoImg" src="" alt="Photo"/>
+        </div>
+        <div class="pacts">
+          <p>Upload a clear passport-style photo or use your camera.<br/>Accepted: JPG, PNG, WEBP &mdash; max 5MB.</p>
+          <input type="file" id="photoFile" accept="image/*" onchange="handlePhoto(this)"/>
+          <div class="pbrow">
+            <button class="pb pb-up" type="button" onclick="document.getElementById('photoFile').click()">&#128193; Upload Photo</button>
+            <button class="pb pb-cam" type="button" onclick="openCam()">&#128247; Take Photo</button>
+            <button class="pb pb-rm" type="button" id="photoRm" onclick="removePhoto()">&#10005; Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAL -->
+  <div class="sc">
+    <div class="sh"><span>&#128100;</span><h3>Personal Information</h3></div>
+    <div class="sb">
+      <div class="g2">
+        <div class="fld"><label>Surname <span class="req">*</span></label><input id="f_surname" placeholder="e.g. Kakaire"/><span class="em" id="e_surname">Required</span></div>
+        <div class="fld"><label>Given Names <span class="req">*</span></label><input id="f_givenNames" placeholder="e.g. Prince Nathanael"/><span class="em" id="e_givenNames">Required</span></div>
+        <div class="fld"><label>Nickname</label><input id="f_nickname" placeholder="e.g. Nate"/></div>
+        <div class="fld"><label>Date of Birth <span class="req">*</span></label><input type="date" id="f_dateOfBirth"/><span class="em" id="e_dateOfBirth">Required</span></div>
+        <div class="fld"><label>Category</label>
+          <select id="f_category">
+            <option value="">-- Select --</option>
+            <option>U16</option><option>U18</option><option>U20</option>
+            <option>Senior</option><option>Veteran</option>
+          </select>
+        </div>
+        <div class="fld"><label>Height (cm)</label><input type="number" id="f_height" placeholder="e.g. 180" min="100" max="250"/></div>
+        <div class="fld"><label>Weight (kg)</label><input type="number" id="f_weight" placeholder="e.g. 85" step="0.1"/></div>
+        <div class="fld"><label>Previous Club / School</label><input id="f_previousClub" placeholder="e.g. Pirates / Namilyango College"/></div>
+        <div class="fld s2"><label>Times Played for Club</label><input type="number" id="f_timesPlayed" placeholder="e.g. 6" min="0"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IDENTIFICATION -->
+  <div class="sc">
+    <div class="sh"><span>&#127994;</span><h3>Identification</h3></div>
+    <div class="sb">
+      <div class="g2">
+        <div class="fld"><label>Passport No / National ID <span class="req">*</span></label><input id="f_passportNo" placeholder="e.g. B00513950"/><span class="em" id="e_passportNo">Required</span></div>
+        <div class="fld"><label>Country of Issuance</label><input id="f_countryOfIssuance" placeholder="e.g. Uganda"/></div>
+        <div class="fld"><label>Expiry Date</label><input type="date" id="f_expiryDate"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAYING PROFILE -->
+  <div class="sc">
+    <div class="sh"><span>&#127951;</span><h3>Playing Profile</h3></div>
+    <div class="sb">
+      <div class="g3">
+        <div class="fld"><label>Primary Hand</label>
+          <select id="f_primaryHand"><option value="">--</option><option>Right</option><option>Left</option><option>Ambidextrous</option></select>
+        </div>
+        <div class="fld"><label>Primary Leg</label>
+          <select id="f_primaryLeg"><option value="">--</option><option>Right</option><option>Left</option><option>Ambidextrous</option></select>
+        </div>
+        <div class="fld"><label>7s Playing Position</label>
+          <select id="f_position7s"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>Utility Forward</option><option>Utility Back</option></select>
+        </div>
+        <div class="fld s2"><label>15s Playing Position(s)</label><input id="f_position15s" placeholder="e.g. 4, 5 or 9, 10, 12, 15"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="sc">
+    <div class="sh"><span>&#128222;</span><h3>Contact Information</h3></div>
+    <div class="sb">
+      <div class="g2">
+        <div class="fld"><label>Phone Contact <span class="req">*</span></label><input type="tel" id="f_contact" placeholder="e.g. 0701877400"/><span class="em" id="e_contact">Required</span></div>
+        <div class="fld"><label>Email <span class="req">*</span></label><input type="email" id="f_email" placeholder="e.g. player@email.com"/><span class="em" id="e_email">Valid email required</span></div>
+        <div class="fld"><label>Emergency Contact</label><input type="tel" id="f_emergencyContact" placeholder="e.g. 0782877400"/></div>
+        <div class="fld"><label>Parents Contact (Mom/Dad/Both)</label><input id="f_parentsContact" placeholder="e.g. 0782877400 (Mum), 0776202555 (Dad)"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL MEDIA -->
+  <div class="sc">
+    <div class="sh"><span>&#128241;</span><h3>Social Media <span style="color:#8fa0bc;font-size:.76rem;font-weight:400;text-transform:none;letter-spacing:0">(Optional)</span></h3></div>
+    <div class="sb">
+      <div class="g3">
+        <div class="fld"><label>Instagram</label><input id="f_instagram" placeholder="@username"/></div>
+        <div class="fld"><label>Twitter / X</label><input id="f_twitter" placeholder="@username"/></div>
+        <div class="fld"><label>Snapchat</label><input id="f_snapchat" placeholder="username"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAYER COMMENT -->
+  <div class="sc">
+    <div class="sh"><span>&#128172;</span><h3>Player Comment <span style="color:#8fa0bc;font-size:.76rem;font-weight:400;text-transform:none;letter-spacing:0">(Optional &mdash; max 600 characters)</span></h3></div>
+    <div class="sb">
+      <div class="fld">
+        <label>Tell us about yourself &mdash; strengths, experience, goals&hellip;</label>
+        <textarea id="f_playerComment" rows="4" maxlength="600"
+          placeholder="e.g. I am a fast and agile winger with 3 years of competitive experience. I excel at breaking tackles and have strong defensive positioning. My goal is to represent the national team by 2026."
+          oninput="document.getElementById('charCount').textContent = this.value.length"></textarea>
+        <div class="charcount"><span id="charCount">0</span> / 600</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="sa">
+    <button class="btn bgh blg" type="button" onclick="previewForm()" style="margin-right:10px">&#128065; Preview Before Submit</button>
+    <button class="btn bg blg" type="button" onclick="submitForm()" id="submitBtn">&#9989; Submit Registration</button>
+    <p>* Required fields must be completed. Preview your information before submitting.</p>
+  </div>
+</div>
+
+<!-- CAMERA MODAL -->
+<div class="ov" id="camOv">
+  <div class="modal cmod">
+    <div class="mh"><h3>&#128247; Take Photo</h3><button class="mc" onclick="closeCam()">&#10005;</button></div>
+    <div class="mb">
+      <video id="camVideo" autoplay playsinline></video>
+      <canvas id="camCanvas" style="display:none"></canvas>
+      <div class="cact">
+        <button class="btn bg" onclick="captureCam()">&#128248; Capture</button>
+        <button class="btn bgh" onclick="closeCam()">&#10005; Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PREVIEW MODAL -->
+<div class="ov" id="prevOv">
+  <div class="modal pm">
+    <div class="mh"><h3>&#128065; Registration Preview</h3><button class="mc" onclick="closeOv('prevOv')">&#10005;</button></div>
+    <div class="mb" id="prevBd"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONSTANTS ────────────────────────────────────────────────
+const FIELDS = [
+  'surname','givenNames','nickname','dateOfBirth','category',
+  'height','weight','previousClub','timesPlayed',
+  'passportNo','countryOfIssuance','expiryDate',
+  'primaryHand','primaryLeg','position7s','position15s',
+  'contact','email','emergencyContact','parentsContact',
+  'instagram','twitter','snapchat','playerComment'
+];
+const REQUIRED = ['surname','givenNames','dateOfBirth','passportNo','contact','email'];
+
+// ── PHOTO ─────────────────────────────────────────────────────
+let photoBlob = null, photoFile = null, camStream = null;
+
+function handlePhoto(input) {
+  photoFile = input.files[0];
+  photoBlob = null;
+  if (!photoFile) return;
+  showPhotoPreview(URL.createObjectURL(photoFile));
+}
+
+function showPhotoPreview(src) {
+  document.getElementById('pph').style.display = 'none';
+  const img = document.getElementById('photoImg');
+  img.src = src;
+  img.style.display = 'block';
+  document.getElementById('photoRm').style.display = 'inline-flex';
+}
+
+function removePhoto() {
+  photoFile = null;
+  photoBlob = null;
+  document.getElementById('photoImg').style.display = 'none';
+  document.getElementById('pph').style.display = 'flex';
+  document.getElementById('photoRm').style.display = 'none';
+  document.getElementById('photoFile').value = '';
+}
+
+async function openCam() {
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+    document.getElementById('camVideo').srcObject = camStream;
+    openOv('camOv');
+  } catch (e) {
+    showToast('ter', 'Camera access denied');
+  }
+}
+
+function captureCam() {
+  const v = document.getElementById('camVideo');
+  const c = document.getElementById('camCanvas');
+  c.width = v.videoWidth;
+  c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0);
+  c.toBlob(function(b) {
+    photoBlob = b;
+    photoFile = null;
+    showPhotoPreview(URL.createObjectURL(b));
+  }, 'image/jpeg', 0.92);
+  closeCam();
+}
+
+function closeCam() {
+  if (camStream) { camStream.getTracks().forEach(function(t) { t.stop(); }); camStream = null; }
+  closeOv('camOv');
+}
+
+// ── HELPERS ───────────────────────────────────────────────────
+function gv(id) {
+  const el = document.getElementById('f_' + id);
+  return el ? el.value.trim() : '';
+}
+
+// ── VALIDATION ────────────────────────────────────────────────
+function validate() {
+  let ok = true;
+  REQUIRED.forEach(function(f) {
+    const el = document.getElementById('f_' + f);
+    const em = document.getElementById('e_' + f);
+    if (!el || !el.value.trim()) {
+      if (el) el.classList.add('err');
+      if (em) em.classList.add('show');
+      ok = false;
+    } else {
+      el.classList.remove('err');
+      if (em) em.classList.remove('show');
+    }
+  });
+  const emailVal = gv('email');
+  if (emailVal && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailVal)) {
+    document.getElementById('f_email').classList.add('err');
+    const em = document.getElementById('e_email');
+    if (em) { em.textContent = 'Invalid email format'; em.classList.add('show'); }
+    ok = false;
+  }
+  return ok;
+}
+
+// ── PREVIEW ───────────────────────────────────────────────────
+function previewForm() {
+  if (!validate()) {
+    showAlert('aer', 'Please fill in all required fields before previewing.');
+    return;
+  }
+
+  const p = {};
+  FIELDS.forEach(function(f) { p[f] = gv(f); });
+
+  const photoImg = document.getElementById('photoImg');
+  const photoSrc = (photoImg.style.display !== 'none' && photoImg.src) ? photoImg.src : null;
+
+  function d(v) { return v || '&mdash;'; }
+  function pf(label, val) {
+    return '<div class="pfi"><div class="pfl">' + label + '</div><div class="pfv">' + val + '</div></div>';
+  }
+
+  let html = '<div class="ppt">';
+  html += photoSrc ? '<img class="pph2" src="' + photoSrc + '"/>' : '<div class="pph3">&#128100;</div>';
+  html += '<div class="pnm"><h2>' + d(p.surname) + ' ' + d(p.givenNames) + '</h2>';
+  html += '<p>' + (p.nickname ? '"' + p.nickname + '" &middot; ' : '') + d(p.category) + '</p></div></div>';
+
+  html += '<div class="psec">Personal</div><div class="pgrid">';
+  html += pf('Date of Birth', d(p.dateOfBirth));
+  html += pf('Height', p.height ? p.height + ' cm' : '&mdash;');
+  html += pf('Weight', p.weight ? p.weight + ' kg' : '&mdash;');
+  html += pf('Previous Club', d(p.previousClub));
+  html += pf('Times Played', d(p.timesPlayed));
+  html += '</div>';
+
+  html += '<div class="psec">Identification</div><div class="pgrid">';
+  html += pf('Passport / ID', d(p.passportNo));
+  html += pf('Country', d(p.countryOfIssuance));
+  html += pf('Expiry Date', d(p.expiryDate));
+  html += '</div>';
+
+  html += '<div class="psec">Playing Profile</div><div class="pgrid">';
+  html += pf('Primary Hand', d(p.primaryHand));
+  html += pf('Primary Leg', d(p.primaryLeg));
+  html += pf('7s Position', d(p.position7s));
+  html += pf('15s Position(s)', d(p.position15s));
+  html += '</div>';
+
+  html += '<div class="psec">Contact</div><div class="pgrid">';
+  html += pf('Phone', d(p.contact));
+  html += pf('Email', d(p.email));
+  html += pf('Emergency Contact', d(p.emergencyContact));
+  html += pf('Parents Contact', d(p.parentsContact));
+  html += '</div>';
+
+  html += '<div class="psec">Social Media</div><div class="pgrid">';
+  html += pf('Instagram', d(p.instagram));
+  html += pf('Twitter / X', d(p.twitter));
+  html += pf('Snapchat', d(p.snapchat));
+  html += '</div>';
+
+  if (p.playerComment) {
+    html += '<div class="psec">Player Comment</div>';
+    html += '<div class="pcomment">' + p.playerComment.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div>';
+  }
+
+  html += '<div class="prev-actions">';
+  html += "<button class=\"btn bgh\" onclick=\"closeOv('prevOv')\">&#9999; Edit</button>";
+  html += "<button class=\"btn bgr blg\" onclick=\"closeOv('prevOv'); submitForm()\">&#9989; Confirm &amp; Submit</button>";
+  html += '</div>';
+
+  document.getElementById('prevBd').innerHTML = html;
+  openOv('prevOv');
+}
+
+// ── SUBMIT ────────────────────────────────────────────────────
+async function submitForm() {
+  if (!validate()) {
+    showAlert('aer', 'Please fill in all required fields.');
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(11,30,61,.3);border-top-color:#0b1e3d;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px"></span> Submitting...';
+
+  const fd = new FormData();
+  FIELDS.forEach(function(f) {
+    const el = document.getElementById('f_' + f);
+    fd.append(f, el ? el.value : '');
+  });
+  if (photoBlob) {
+    fd.append('passportPhoto', photoBlob, 'photo.jpg');
+  } else if (photoFile) {
+    fd.append('passportPhoto', photoFile);
+  }
+
+  try {
+    const res = await fetch('/register', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (res.ok) {
+      showAlert('aok', '&#9989; ' + gv('givenNames') + ' ' + gv('surname') + ' registered successfully!');
+      resetForm();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      showAlert('aer', '&#9888; ' + (data.error || 'Registration failed. Please try again.'));
+    }
+  } catch (err) {
+    showAlert('aer', '&#9888; Network error. Please check your connection and try again.');
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '&#9989; Submit Registration';
+}
+
+// ── RESET ─────────────────────────────────────────────────────
+function resetForm() {
+  FIELDS.forEach(function(f) {
+    const el = document.getElementById('f_' + f);
+    if (el) { el.value = ''; el.classList.remove('err'); }
+  });
+  REQUIRED.forEach(function(f) {
+    const em = document.getElementById('e_' + f);
+    if (em) em.classList.remove('show');
+  });
+  document.getElementById('charCount').textContent = '0';
+  removePhoto();
+}
+
+// ── MODALS ────────────────────────────────────────────────────
+function openOv(id) { document.getElementById(id).classList.add('open'); }
+function closeOv(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.ov').forEach(function(el) {
+  el.addEventListener('click', function(e) {
+    if (e.target === el) el.classList.remove('open');
+  });
+});
+
+// ── ALERTS & TOAST ────────────────────────────────────────────
+function showAlert(cls, msg) {
+  const el = document.getElementById('alertBox');
+  el.className = 'alert ' + cls + ' show';
+  el.innerHTML = msg;
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (cls === 'aok') setTimeout(function() { el.classList.remove('show'); }, 6000);
+}
+
+function showToast(type, msg) {
+  const t = document.getElementById('toast');
+  t.className = 'toast ' + type + ' show';
+  t.innerHTML = msg;
+  setTimeout(function() { t.classList.remove('show'); }, 3500);
+}
+
+// ── LIVE VALIDATION CLEAR ─────────────────────────────────────
+REQUIRED.forEach(function(f) {
+  const el = document.getElementById('f_' + f);
+  if (el) {
+    el.addEventListener('input', function() {
+      if (this.value.trim()) {
+        this.classList.remove('err');
+        const em = document.getElementById('e_' + f);
+        if (em) em.classList.remove('show');
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>

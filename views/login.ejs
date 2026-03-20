@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Login - Anchors Rugby Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Barlow',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0b1e3d 0%,#132845 50%,#0f2d52 100%);}
+.bg-pat{position:fixed;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(212,160,23,.04) 40px,rgba(212,160,23,.04) 41px);pointer-events:none;}
+.card{background:#fff;border-radius:18px;width:420px;max-width:96vw;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.4);}
+.card-top{background:linear-gradient(160deg,#0b1e3d,#1e3a5f);padding:36px 32px 28px;text-align:center;}
+.card-top img{width:80px;height:80px;object-fit:contain;border-radius:50%;border:3px solid #d4a017;margin-bottom:16px;}
+.card-top h1{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.1em;color:#f0c040;line-height:1;}
+.card-top p{color:#8fa0bc;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;margin-top:5px;}
+.card-body{padding:32px;}
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:.75rem;font-weight:700;color:#1e3a5f;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;}
+.field input{width:100%;padding:12px 14px;border:1.5px solid #ddd9d0;border-radius:9px;font-size:.95rem;font-family:'Barlow',sans-serif;color:#0b1e3d;background:#f7f5f0;transition:all .2s;}
+.field input:focus{outline:none;border-color:#d4a017;background:#fff;box-shadow:0 0 0 3px rgba(212,160,23,.12);}
+.err-box{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:8px;padding:11px 14px;font-size:.85rem;font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.submit-btn{width:100%;padding:13px;background:#d4a017;color:#0b1e3d;border:none;border-radius:9px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:4px;}
+.submit-btn:hover{background:#f0c040;transform:translateY(-1px);box-shadow:0 4px 14px rgba(212,160,23,.4);}
+.footer-note{text-align:center;margin-top:20px;font-size:.78rem;color:#b0a898;}
+.footer-note a{color:#d4a017;text-decoration:none;font-weight:700;}
+.footer-note a:hover{color:#f0c040;}
+</style>
+</head>
+<body>
+<div class="bg-pat"></div>
+<div class="card">
+  <div class="card-top">
+    <img src="/logo.jpg" alt="Anchors Rugby Club"/>
+    <h1>Admin Login</h1>
+    <p>Anchors Rugby Club &mdash; Staff Only</p>
+  </div>
+  <div class="card-body">
+    <% if (error) { %>
+    <div class="err-box">&#9888; <%= error %></div>
+    <% } %>
+    <form method="POST" action="/login">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required autocomplete="username"/>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required autocomplete="current-password"/>
+      </div>
+      <button type="submit" class="submit-btn">&#128274; Sign In</button>
+    </form>
+    <p class="footer-note">
+      Not an admin? <a href="/">Register as a player &rarr;</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>

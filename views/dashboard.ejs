@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard - Anchors Rugby Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0b1e3d;--navy2:#132845;--navy3:#1e3a5f;--gold:#d4a017;--gold2:#f0c040;--red:#c0392b;--green:#166b3a;--white:#fff;--off:#f7f5f0;--g1:#f0eee8;--g2:#ddd9d0;--g3:#b0a898;--g4:#706860;--sh:0 4px 20px rgba(11,30,61,.1);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Barlow',sans-serif;background:#edeae3;color:var(--navy);min-height:100vh;}
+/* HEADER */
+header{background:var(--navy);border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.35);}
+.hi{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 24px;}
+.lb{display:flex;align-items:center;gap:12px;}
+.lb img{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--gold);object-fit:contain;}
+.cn h1{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.08em;color:var(--gold2);line-height:1;}
+.cn p{font-size:.68rem;color:#8fa0bc;text-transform:uppercase;letter-spacing:.1em;margin-top:2px;}
+.hright{display:flex;align-items:center;gap:10px;}
+.user-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 12px;}
+.user-chip .uname{color:#c8d4e8;font-size:.8rem;font-weight:600;}
+.user-chip .urole{color:var(--gold);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:8px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;transition:all .2s;text-decoration:none;}
+.bg{background:var(--gold);color:var(--navy);}.bg:hover{background:var(--gold2);}
+.bn{background:var(--navy3);color:var(--white);}.bn:hover{background:var(--navy);}
+.bgh{background:transparent;color:var(--navy);border:1.5px solid var(--g2);}.bgh:hover{background:var(--g1);}
+.br{background:var(--red);color:var(--white);}.br:hover{opacity:.88;}
+.bgr{background:var(--green);color:var(--white);}.bgr:hover{opacity:.88;}
+.blog{padding:var(--red);}.bsm{padding:5px 10px;font-size:.75rem;}.bic{padding:6px 9px;}
+/* CONTENT */
+.wrap{max-width:1280px;margin:0 auto;padding:22px 24px 80px;}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.sc{background:var(--white);border-radius:11px;padding:16px 18px;box-shadow:var(--sh);border-top:4px solid var(--gold);position:relative;overflow:hidden;}
+.sc::after{content:attr(data-icon);position:absolute;right:12px;top:10px;font-size:1.9rem;opacity:.1;}
+.sc.s2{border-top-color:var(--navy3);}.sc.s3{border-top-color:var(--green);}.sc.s4{border-top-color:var(--red);}
+.sv{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--navy);letter-spacing:.04em;}
+.sl{font-size:.7rem;font-weight:700;color:var(--g3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+/* TABLE CARD */
+.tc{background:var(--white);border-radius:12px;box-shadow:var(--sh);overflow:hidden;}
+.tbar{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--g1);}
+.tbar-title{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.06em;color:var(--navy);}
+.tbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+form.search-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.sbox{position:relative;}
+.sbox input{padding:8px 12px 8px 34px;border:1.5px solid var(--g2);border-radius:8px;font-size:.85rem;width:230px;background:var(--g1);font-family:'Barlow',sans-serif;}
+.sbox input:focus{outline:none;border-color:var(--gold);background:var(--white);}
+.sico{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--g3);font-size:.9rem;}
+.fsel{padding:8px 11px;border:1.5px solid var(--g2);border-radius:8px;font-size:.83rem;background:var(--g1);color:var(--navy);font-family:'Barlow',sans-serif;}
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead{background:var(--navy);}
+thead th{padding:10px 13px;text-align:left;font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;color:var(--gold2);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--g1);transition:background .12s;}
+tbody tr:hover{background:rgba(212,160,23,.04);}
+tbody td{padding:9px 13px;font-size:.84rem;color:var(--navy);}
+.plc{display:flex;align-items:center;gap:9px;}
+.av{width:34px;height:40px;border-radius:5px;object-fit:cover;border:1.5px solid var(--g2);flex-shrink:0;}
+.avp{width:34px;height:40px;border-radius:5px;background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:1rem;border:1.5px solid var(--g2);flex-shrink:0;}
+.pn{font-weight:700;}.pnk{font-size:.72rem;color:var(--g3);}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:.68rem;font-weight:700;font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;}
+.bgld{background:rgba(212,160,23,.15);color:#7a5c00;}
+.ar{display:flex;gap:4px;}
+.nd{text-align:center;padding:48px;color:var(--g3);}
+.nd span{font-size:3rem;display:block;margin-bottom:10px;}
+/* PAGINATION */
+.pag{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--g1);flex-wrap:wrap;gap:8px;}
+.pi{font-size:.78rem;color:var(--g3);}
+.pb2{display:flex;gap:4px;}
+.pgb{padding:5px 11px;border:1.5px solid var(--g2);border-radius:6px;background:var(--white);cursor:pointer;font-size:.78rem;font-weight:700;font-family:'Barlow Condensed',sans-serif;text-decoration:none;color:var(--navy);transition:all .2s;}
+.pgb:hover,.pgb.on{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+/* MODALS */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;align-items:center;justify-content:center;padding:16px;}
+.ov.open{display:flex;}
+.modal{background:var(--white);border-radius:16px;overflow:hidden;max-height:92vh;overflow-y:auto;}
+.mh{background:var(--navy);padding:15px 20px;display:flex;align-items:center;justify-content:space-between;}
+.mh h3{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;color:var(--gold2);letter-spacing:.06em;text-transform:uppercase;}
+.mc{background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer;line-height:1;}
+.mb{padding:22px;}.mf{padding:13px 20px;border-top:1px solid var(--g1);display:flex;justify-content:flex-end;gap:9px;}
+/* VIEW MODAL */
+.vm{width:700px;max-width:100%;}
+.vpt{display:flex;gap:16px;align-items:center;padding-bottom:16px;border-bottom:2px solid var(--g1);margin-bottom:16px;}
+.vphoto{width:82px;height:96px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);}
+.vphoto-ph{width:82px;height:96px;border-radius:8px;background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:2.2rem;border:2px dashed var(--g2);}
+.vname h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.05em;color:var(--navy);}
+.vname p{color:var(--gold);font-weight:700;font-size:.85rem;}
+.vsec{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.08em;margin:16px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--gold);}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.vfi{background:var(--g1);border-radius:6px;padding:8px 11px;}
+.vfl{font-size:.68rem;font-weight:700;color:var(--g3);text-transform:uppercase;letter-spacing:.06em;}
+.vfv{font-size:.86rem;color:var(--navy);font-weight:600;margin-top:2px;}
+/* EDIT MODAL */
+.em2{width:760px;max-width:100%;}
+.epr{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--g1);}
+.epv{width:64px;height:74px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);}
+.epvp{width:64px;height:74px;border-radius:8px;background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:1.7rem;border:2px dashed var(--g2);}
+.esec{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 9px;padding-bottom:4px;border-bottom:2px solid var(--gold);}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.ef{display:flex;flex-direction:column;gap:4px;}
+.ef label{font-size:.7rem;font-weight:700;color:var(--navy3);text-transform:uppercase;letter-spacing:.05em;}
+.ef input,.ef select{padding:9px 11px;border:1.5px solid var(--g2);border-radius:7px;font-size:.87rem;color:var(--navy);background:var(--g1);width:100%;font-family:'Barlow',sans-serif;}
+.ef input:focus,.ef select:focus{outline:none;border-color:var(--gold);background:var(--white);}
+/* CONFIRM */
+.cfm{width:380px;max-width:100%;text-align:center;padding:30px 22px;}
+.ci{font-size:3.2rem;margin-bottom:12px;}
+.cfm h3{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px;}
+.cfm p{font-size:.86rem;color:var(--g4);margin-bottom:20px;}
+.cbtns{display:flex;gap:9px;justify-content:center;}
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;z-index:9999;padding:11px 18px;border-radius:9px;font-size:.86rem;font-weight:700;display:none;align-items:center;gap:9px;box-shadow:0 4px 18px rgba(0,0,0,.2);font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;}
+.toast.show{display:flex;animation:tin .3s ease;}.tok{background:var(--green);color:var(--white);}.ter{background:var(--red);color:var(--white);}
+@keyframes tin{from{transform:translateX(80px);opacity:0}to{transform:translateX(0);opacity:1}}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr;}.eg{grid-template-columns:1fr;}.vgrid{grid-template-columns:1fr;}.hi{padding:9px 14px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hi">
+    <div class="lb">
+      <img src="/logo.jpg" alt="Anchors Rugby"/>
+      <div class="cn"><h1>Anchors Rugby Club</h1><p>Admin Dashboard</p></div>
+    </div>
+    <div class="hright">
+      <div class="user-chip">
+        <div>
+          <div class="uname">&#128100; <%= username %></div>
+          <div class="urole"><%= role %></div>
+        </div>
+      </div>
+      <a href="/" class="btn bg" target="_blank">&#127951; Registration</a>
+      <form method="POST" action="/logout" style="display:inline">
+        <button type="submit" class="btn br">&#128275; Logout</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="sc" data-icon="&#128101;"><div class="sv"><%= totalAll %></div><div class="sl">Total Players</div></div>
+    <div class="sc s2" data-icon="&#127951;"><div class="sv"><%= senior %></div><div class="sl">Senior Players</div></div>
+    <div class="sc s3" data-icon="&#9889;"><div class="sv"><%= youth %></div><div class="sl">Youth Players</div></div>
+    <div class="sc s4" data-icon="&#128197;"><div class="sv"><%= thisMonth %></div><div class="sl">This Month</div></div>
+  </div>
+
+  <!-- TABLE CARD -->
+  <div class="tc">
+    <div class="tbar">
+      <div class="tbar-title">Player Registrations &mdash; <%= total %> result<%= total !== 1 ? 's' : '' %></div>
+      <div class="tbar-right">
+        <!-- Search & Filter Form -->
+        <form class="search-form" method="GET" action="/dashboard">
+          <div class="sbox">
+            <span class="sico">&#128269;</span>
+            <input type="text" name="search" value="<%= search %>" placeholder="Name, ID, email..."/>
+          </div>
+          <select name="category" class="fsel" onchange="this.form.submit()">
+            <option value="">All Categories</option>
+            <% ['U16','U18','U20','Senior','Veteran'].forEach(c => { %>
+              <option value="<%= c %>" <%= category === c ? 'selected' : '' %>><%= c %></option>
+            <% }) %>
+          </select>
+          <button type="submit" class="btn bn">&#128269; Search</button>
+          <% if (search || category) { %>
+            <a href="/dashboard" class="btn bgh">&#x2715; Clear</a>
+          <% } %>
+        </form>
+        <a href="/export" class="btn bgr">&#128229; Export Excel</a>
+        <a href="/" target="_blank" class="btn bg">&#10133; Register</a>
+      </div>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Player</th>
+            <th>Category</th>
+            <th>Passport / ID</th>
+            <th>Contact</th>
+            <th>7s Position</th>
+            <th>Registered</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (players.length === 0) { %>
+          <tr><td colspan="8">
+            <div class="nd"><span>&#127951;</span>No players found<% if(search||category){ %> &mdash; <a href="/dashboard">clear filters</a><% } %></div>
+          </td></tr>
+          <% } else { %>
+          <% players.forEach((p, i) => { %>
+          <tr>
+            <td style="color:#b0a898;font-weight:700"><%= ((page-1)*limit) + i + 1 %></td>
+            <td>
+              <div class="plc">
+                <% if (p.passportPhoto) { %>
+                  <img class="av" src="<%= p.passportPhoto %>" alt="" onerror="this.style.display='none'"/>
+                <% } else { %>
+                  <div class="avp">&#128100;</div>
+                <% } %>
+                <div>
+                  <div class="pn"><%= p.surname %> <%= p.givenNames %></div>
+                  <div class="pnk"><%= p.nickname ? '"' + p.nickname + '"' : '' %></div>
+                </div>
+              </div>
+            </td>
+            <td><% if(p.category){ %><span class="badge bgld"><%= p.category %></span><% } else { %>&mdash;<% } %></td>
+            <td style="font-family:monospace;font-size:.8rem"><%= p.passportNo || '&mdash;' %></td>
+            <td><%= p.contact || '&mdash;' %></td>
+            <td><%= p.position7s || '&mdash;' %></td>
+            <td style="font-size:.76rem;color:#b0a898"><%= p.createdAt ? new Date(p.createdAt).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) : '&mdash;' %></td>
+            <td>
+              <div class="ar">
+                <button class="btn bgh bsm bic" title="View" onclick="viewPlayer('<%= p._id %>')">&#128065;</button>
+                <button class="btn bn bsm bic" title="Edit" onclick="editPlayer('<%= p._id %>')">&#9999;</button>
+                <button class="btn br bsm bic" title="Delete" onclick="confirmDelete('<%= p._id %>','<%= (p.surname + ' ' + p.givenNames).replace(/'/g, '') %>')">&#128465;</button>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pag">
+      <div class="pi">
+        Showing <%= Math.min((page-1)*limit+1, total) %>–<%= Math.min(page*limit, total) %> of <%= total %> players
+      </div>
+      <div class="pb2">
+        <% if (page > 1) { %>
+          <a class="pgb" href="/dashboard?page=<%= page-1 %>&search=<%= search %>&category=<%= category %>">&#8249;</a>
+        <% } %>
+        <% for(let p=1; p<=pages; p++) { %>
+          <% if(pages <= 7 || p === 1 || p === pages || Math.abs(p - page) <= 1) { %>
+            <a class="pgb <%= p === page ? 'on' : '' %>" href="/dashboard?page=<%= p %>&search=<%= search %>&category=<%= category %>"><%= p %></a>
+          <% } else if(Math.abs(p - page) === 2) { %>
+            <span style="padding:5px 3px;color:#b0a898">&hellip;</span>
+          <% } %>
+        <% } %>
+        <% if (page < pages) { %>
+          <a class="pgb" href="/dashboard?page=<%= page+1 %>&search=<%= search %>&category=<%= category %>">&#8250;</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VIEW MODAL ── -->
+<div class="ov" id="viewOv">
+  <div class="modal vm">
+    <div class="mh"><h3>&#128100; Player Details</h3><button class="mc" onclick="closeOv('viewOv')">&#x2715;</button></div>
+    <div class="mb" id="viewBd"></div>
+    <div class="mf"><button class="btn bgh" onclick="closeOv('viewOv')">Close</button></div>
+  </div>
+</div>
+
+<!-- ── EDIT MODAL ── -->
+<div class="ov" id="editOv">
+  <div class="modal em2">
+    <div class="mh"><h3>&#9999; Edit Player</h3><button class="mc" onclick="closeOv('editOv')">&#x2715;</button></div>
+    <div class="mb" id="editBd"></div>
+    <div class="mf">
+      <button class="btn bgh" onclick="closeOv('editOv')">Cancel</button>
+      <button class="btn bg" onclick="saveEdit()" id="saveBtn">&#128190; Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DELETE CONFIRM MODAL ── -->
+<div class="ov" id="delOv">
+  <div class="modal cfm">
+    <div class="ci">&#128465;</div>
+    <h3>Delete Player?</h3>
+    <p id="delName">This cannot be undone.</p>
+    <div class="cbtns">
+      <button class="btn bgh" onclick="closeOv('delOv')">Cancel</button>
+      <button class="btn br" id="delConfBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── VIEW ──────────────────────────────────────────────────────
+async function viewPlayer(id) {
+  const p = await apiFetch('/api/players/' + id);
+  if (!p) return;
+  const d = v => v || '&mdash;';
+  document.getElementById('viewBd').innerHTML =
+    '<div class="vpt">' +
+      (p.passportPhoto ? '<img class="vphoto" src="'+p.passportPhoto+'"/>' : '<div class="vphoto-ph">&#128100;</div>') +
+      '<div class="vname"><h2>'+d(p.surname)+' '+d(p.givenNames)+'</h2>' +
+      '<p>'+(p.nickname?'"'+p.nickname+'" &middot; ':'')+d(p.category)+'</p></div>' +
+    '</div>' +
+    sec('Personal') +
+    grid([
+      fi('Date of Birth', d(p.dateOfBirth)), fi('Height', p.height ? p.height+' cm' : '&mdash;'),
+      fi('Weight', p.weight ? p.weight+' kg' : '&mdash;'), fi('Previous Club', d(p.previousClub)),
+      fi('Times Played', d(p.timesPlayed))
+    ]) +
+    sec('Identification') +
+    grid([fi('Passport / ID', d(p.passportNo)), fi('Country', d(p.countryOfIssuance)), fi('Expiry Date', d(p.expiryDate))]) +
+    sec('Playing Profile') +
+    grid([fi('Primary Hand', d(p.primaryHand)), fi('Primary Leg', d(p.primaryLeg)), fi('7s Position', d(p.position7s)), fi('15s Position(s)', d(p.position15s))]) +
+    sec('Contact') +
+    grid([fi('Phone', d(p.contact)), fi('Email', d(p.email)), fi('Emergency', d(p.emergencyContact)), fi('Parents', d(p.parentsContact))]) +
+    sec('Social Media') +
+    grid([fi('Instagram', d(p.instagram)), fi('Twitter/X', d(p.twitter)), fi('Snapchat', d(p.snapchat))]) +
+    (p.playerComment ? sec('Player Comment') + '<div style="background:var(--g1);border-radius:6px;padding:10px 13px;font-size:.87rem;color:var(--navy);line-height:1.6;white-space:pre-wrap">' + p.playerComment + '</div>' : '') +
+    sec('System') +
+    grid([fi('Registered', fmtDate(p.createdAt)), fi('Last Updated', fmtDate(p.updatedAt)), fi('ID', p._id)]);
+  openOv('viewOv');
+}
+
+const sec = t => '<div class="vsec">'+t+'</div>';
+const grid = items => '<div class="vgrid">'+items.join('')+'</div>';
+const fi = (l,v) => '<div class="vfi"><div class="vfl">'+l+'</div><div class="vfv">'+v+'</div></div>';
+const fmtDate = iso => iso ? new Date(iso).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) : '&mdash;';
+
+// ── EDIT ──────────────────────────────────────────────────────
+let editingId = null;
+
+async function editPlayer(id) {
+  const p = await apiFetch('/api/players/' + id);
+  if (!p) return;
+  editingId = id;
+
+  const f = (l, fld, v, type='text', opts=null) => opts
+    ? '<div class="ef"><label>'+l+'</label><select id="ef_'+fld+'"><option value="">-- Select --</option>'+
+      opts.map(o=>'<option value="'+o+'"'+(o===v?' selected':'')+'>'+o+'</option>').join('')+'</select></div>'
+    : '<div class="ef"><label>'+l+'</label><input type="'+type+'" id="ef_'+fld+'" value="'+(v||'').toString().replace(/"/g,'&quot;')+'"/></div>';
+
+  const cats=['U16','U18','U20','Senior','Veteran'];
+  const hnds=['Right','Left','Ambidextrous'];
+  const pos7s=['1','2','3','4','5','6','7','Utility Forward','Utility Back'];
+
+  document.getElementById('editBd').innerHTML =
+    '<div class="epr">' +
+      '<div id="epw">'+(p.passportPhoto?'<img class="epv" id="epImg" src="'+p.passportPhoto+'"/>':'<div class="epvp" id="epImg">&#128100;</div>')+'</div>' +
+      '<div><p style="font-size:.78rem;color:#706860;margin-bottom:8px">Update passport photo</p>' +
+      '<input type="file" id="epFile" accept="image/*" style="display:none" onchange="previewEditPhoto(this)"/>' +
+      '<button class="btn bgh bsm" onclick="document.getElementById('epFile').click()">&#128193; Change Photo</button></div>' +
+    '</div>' +
+    '<div class="esec">Personal</div>' +
+    '<div class="eg">' +
+      f('Surname *','surname',p.surname) + f('Given Names *','givenNames',p.givenNames) +
+      f('Nickname','nickname',p.nickname) + f('Date of Birth','dateOfBirth',p.dateOfBirth,'date') +
+      f('Category','category',p.category,'text',cats) +
+      f('Height (cm)','height',p.height,'number') + f('Weight (kg)','weight',p.weight,'number') +
+      f('Previous Club','previousClub',p.previousClub) + f('Times Played','timesPlayed',p.timesPlayed,'number') +
+    '</div>' +
+    '<div class="esec">Identification</div>' +
+    '<div class="eg">' +
+      f('Passport/ID *','passportNo',p.passportNo) + f('Country','countryOfIssuance',p.countryOfIssuance) +
+      f('Expiry Date','expiryDate',p.expiryDate,'date') +
+    '</div>' +
+    '<div class="esec">Playing Profile</div>' +
+    '<div class="eg">' +
+      f('Primary Hand','primaryHand',p.primaryHand,'text',hnds) + f('Primary Leg','primaryLeg',p.primaryLeg,'text',hnds) +
+      f('7s Position','position7s',p.position7s,'text',pos7s) +
+      '<div class="ef" style="grid-column:1/-1"><label>15s Position(s)</label><input id="ef_position15s" value="'+(p.position15s||'').replace(/"/g,'&quot;')+'"/></div>' +
+    '</div>' +
+    '<div class="esec">Contact</div>' +
+    '<div class="eg">' +
+      f('Phone *','contact',p.contact,'tel') + f('Email *','email',p.email,'email') +
+      f('Emergency Contact','emergencyContact',p.emergencyContact,'tel') +
+      '<div class="ef" style="grid-column:1/-1"><label>Parents Contact</label><input id="ef_parentsContact" value="'+(p.parentsContact||'').replace(/"/g,'&quot;')+'"/></div>' +
+    '</div>' +
+    '<div class="esec">Social Media</div>' +
+    '<div class="eg">' +
+      f('Instagram','instagram',p.instagram) + f('Twitter/X','twitter',p.twitter) + f('Snapchat','snapchat',p.snapchat) +
+    '</div>' +
+    '<div class="esec">Player Comment <span style="color:var(--g3);font-size:.72rem;font-weight:400;text-transform:none;letter-spacing:0">(max 600 chars)</span></div>' +
+    '<div class="ef"><label>Player self-profile &mdash; strengths, experience, goals&hellip;</label>' +
+      '<textarea id="ef_playerComment" rows="4" maxlength="600" style="padding:9px 12px;border:1.5px solid var(--g2);border-radius:7px;font-size:.87rem;color:var(--navy);background:var(--g1);width:100%;font-family:Barlow,sans-serif;resize:vertical;line-height:1.5;" oninput="document.getElementById(\'ecc\').textContent=this.value.length">'+(p.playerComment||'')+'</textarea>' +
+      '<div style="text-align:right;font-size:.7rem;color:var(--g3);margin-top:3px"><span id="ecc">'+(p.playerComment||'').length+'</span> / 600</div>' +
+    '</div>';
+
+  openOv('editOv');
+}
+
+function previewEditPhoto(input) {
+  const file = input.files[0]; if (!file) return;
+  const url = URL.createObjectURL(file);
+  document.getElementById('epw').innerHTML = '<img class="epv" id="epImg" src="'+url+'"/>';
+}
+
+const ev = fld => document.getElementById('ef_'+fld)?.value || '';
+
+async function saveEdit() {
+  if (!ev('surname')||!ev('givenNames')||!ev('passportNo')||!ev('contact')||!ev('email')) {
+    showToast('ter','&#9888; Fill in all required fields'); return;
+  }
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving...';
+
+  const fd = new FormData();
+  const fields = ['surname','givenNames','nickname','dateOfBirth','category','height','weight',
+    'previousClub','timesPlayed','passportNo','countryOfIssuance','expiryDate',
+    'primaryHand','primaryLeg','position7s','position15s',
+    'contact','email','emergencyContact','parentsContact','instagram','twitter','snapchat','playerComment'];
+  fields.forEach(f => fd.append(f, ev(f)));
+  const photoFile = document.getElementById('epFile')?.files[0];
+  if (photoFile) fd.append('passportPhoto', photoFile);
+
+  try {
+    const res = await fetch('/api/players/' + editingId, { method: 'PUT', body: fd });
+    const data = await res.json();
+    if (res.ok) {
+      showToast('tok', '&#9989; Player updated!');
+      closeOv('editOv');
+      setTimeout(() => location.reload(), 900);
+    } else {
+      showToast('ter', '&#9888; ' + (data.error || 'Update failed'));
+    }
+  } catch { showToast('ter', '&#9888; Network error'); }
+  btn.disabled = false; btn.innerHTML = '&#128190; Save Changes';
+}
+
+// ── DELETE ────────────────────────────────────────────────────
+function confirmDelete(id, name) {
+  document.getElementById('delName').textContent = 'Delete "' + name + '"? This action cannot be undone.';
+  document.getElementById('delConfBtn').onclick = async () => {
+    try {
+      const res = await fetch('/api/players/' + id, { method: 'DELETE' });
+      if (res.ok) {
+        showToast('tok','&#9989; Player deleted');
+        closeOv('delOv');
+        setTimeout(() => location.reload(), 900);
+      } else {
+        showToast('ter','&#9888; Delete failed');
+      }
+    } catch { showToast('ter','&#9888; Network error'); }
+  };
+  openOv('delOv');
+}
+
+// ── UTILS ─────────────────────────────────────────────────────
+async function apiFetch(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) { showToast('ter','&#9888; Failed to load data'); return null; }
+    return await res.json();
+  } catch { showToast('ter','&#9888; Network error'); return null; }
+}
+
+function openOv(id) { document.getElementById(id).classList.add('open'); }
+function closeOv(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.ov').forEach(el => {
+  el.addEventListener('click', e => { if(e.target===el) el.classList.remove('open'); });
+});
+
+function showToast(type, msg) {
+  const t = document.getElementById('toast');
+  t.className = 'toast ' + type + ' show';
+  t.innerHTML = msg;
+  clearTimeout(t._to);
+  t._to = setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>

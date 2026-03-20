@@ -8,6 +8,8 @@ const path       = require('path');
 const fs         = require('fs');
 const morgan     = require('morgan');
 const ExcelJS    = require('exceljs');
+const cloudinary = require('cloudinary').v2;
+const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const Player     = require('./Player');
 const User       = require('./User');
 
@@ -17,16 +19,20 @@ app.set('view cache', false);
 const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/anchors_rugby';
 
-// ── Ensure uploads dir exists ────────────────────────────────
-const uploadsDir = path.join(__dirname, 'public', 'uploads');
-if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
+// ── Cloudinary config ────────────────────────────────────────
+cloudinary.config({
+  cloud_name : process.env.CLOUDINARY_CLOUD_NAME,
+  api_key    : process.env.CLOUDINARY_API_KEY,
+  api_secret : process.env.CLOUDINARY_API_SECRET
+});
 
-// ── Multer ───────────────────────────────────────────────────
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadsDir),
-  filename:    (req, file, cb) => {
-    const ext = path.extname(file.originalname) || '.jpg';
-    cb(null, `photo_${Date.now()}${ext}`);
+// ── Multer with Cloudinary storage ───────────────────────────
+const storage = new CloudinaryStorage({
+  cloudinary,
+  params: {
+    folder        : 'anchors_rugby/photos',
+    allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
+    transformation: [{ width: 400, height: 500, crop: 'fill', gravity: 'face' }]
   }
 });
 const upload = multer({
@@ -37,6 +43,10 @@ const upload = multer({
     else cb(new Error('Only image files allowed'));
   }
 });
+
+// ── Ensure local uploads dir still exists (fallback) ─────────
+const uploadsDir = path.join(__dirname, 'public', 'uploads');
+if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 
 // ── View engine ──────────────────────────────────────────────
 app.set('view engine', 'ejs');
@@ -63,11 +73,20 @@ const requireAuth = (req, res, next) => {
   res.redirect('/login');
 };
 
-// ── Helper: delete photo file ────────────────────────────────
-const deletePhoto = photoPath => {
-  if (!photoPath) return;
-  const full = path.join(__dirname, 'public', photoPath);
-  if (fs.existsSync(full)) fs.unlinkSync(full);
+// ── Helper: delete photo from Cloudinary ────────────────────
+const deletePhoto = async (photoUrl) => {
+  if (!photoUrl) return;
+  try {
+    // Extract public_id from Cloudinary URL
+    // URL format: https://res.cloudinary.com/cloudname/image/upload/v123/anchors_rugby/photos/filename.jpg
+    const matches = photoUrl.match(/anchors_rugby\/photos\/([^.]+)/);
+    if (matches) {
+      const publicId = `anchors_rugby/photos/${matches[1]}`;
+      await cloudinary.uploader.destroy(publicId);
+    }
+  } catch (err) {
+    console.error('Failed to delete photo from Cloudinary:', err.message);
+  }
 };
 
 // ════════════════════════════════════════════════════════════
@@ -118,7 +137,9 @@ app.get('/', (req, res) => {
 app.post('/register', upload.single('passportPhoto'), async (req, res) => {
   try {
     const data = { ...req.body };
-    if (req.file) data.passportPhoto = `/uploads/${req.file.filename}`;
+
+    // Cloudinary returns the full URL in req.file.path
+    if (req.file) data.passportPhoto = req.file.path;
 
     // Convert numeric fields
     if (data.height)      data.height      = parseFloat(data.height)      || null;
@@ -133,7 +154,7 @@ app.post('/register', upload.single('passportPhoto'), async (req, res) => {
       ]
     });
     if (existing) {
-      if (req.file) deletePhoto(`/uploads/${req.file.filename}`);
+      if (req.file) await deletePhoto(req.file.path);
       const field = existing.passportNo?.toLowerCase() === data.passportNo?.toLowerCase()
         ? 'Passport/ID Number' : 'Email address';
       return res.status(409).json({ error: `A player with the same ${field} already exists.` });
@@ -142,7 +163,7 @@ app.post('/register', upload.single('passportPhoto'), async (req, res) => {
     const player = await Player.create(data);
     res.status(201).json({ success: true, player });
   } catch (err) {
-    if (req.file) deletePhoto(`/uploads/${req.file.filename}`);
+    if (req.file) await deletePhoto(req.file.path);
     if (err.code === 11000) {
       const field = err.keyValue?.email ? 'Email address' : 'Passport/ID Number';
       return res.status(409).json({ error: `A player with the same ${field} already exists.` });
@@ -229,21 +250,21 @@ app.put('/api/players/:id', requireAuth, upload.single('passportPhoto'), async (
       ]
     });
     if (dup) {
-      if (req.file) deletePhoto(`/uploads/${req.file.filename}`);
+      if (req.file) await deletePhoto(req.file.path);
       const field = dup.passportNo?.toLowerCase() === data.passportNo?.toLowerCase()
         ? 'Passport/ID Number' : 'Email address';
       return res.status(409).json({ error: `Another player has the same ${field}.` });
     }
 
     if (req.file) {
-      deletePhoto(existing.passportPhoto);
-      data.passportPhoto = `/uploads/${req.file.filename}`;
+      await deletePhoto(existing.passportPhoto);
+      data.passportPhoto = req.file.path;
     }
 
     const updated = await Player.findByIdAndUpdate(req.params.id, data, { new: true, runValidators: true });
     res.json({ success: true, player: updated });
   } catch (err) {
-    if (req.file) deletePhoto(`/uploads/${req.file.filename}`);
+    if (req.file) await deletePhoto(req.file.path);
     if (err.code === 11000) {
       const field = err.keyValue?.email ? 'Email address' : 'Passport/ID Number';
       return res.status(409).json({ error: `Another player has the same ${field}.` });
@@ -257,7 +278,7 @@ app.delete('/api/players/:id', requireAuth, async (req, res) => {
   try {
     const player = await Player.findByIdAndDelete(req.params.id);
     if (!player) return res.status(404).json({ error: 'Player not found' });
-    deletePhoto(player.passportPhoto);
+    await deletePhoto(player.passportPhoto);
     res.json({ success: true });
   } catch (err) {
     res.status(500).json({ error: err.message });
